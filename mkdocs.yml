@@ -10,6 +10,7 @@ nav:
       - Vision: project/vision.md
       - Scope: project/scope.md
       - Roadmap: project/roadmap.md
+      - Evidence Policy: project/evidence-policy.md
   - Architecture:
       - Overview: architecture/overview.md
   - Decisions:
@@ -19,6 +20,8 @@ nav:
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
       - AIK-000.FIX.1 Foundation Audit Remediation: tasks/AIK-000.FIX.1.md
+      - AIK-000.FIX.2 Evidence Persistence and Foundation Closure: tasks/AIK-000.FIX.2.md
   - Audits:
       - AIK-000 Independent Audit: audits/AIK-000-audit.md
       - AIK-000 Defect Register: audits/AIK-000-defect-register.md
+      - AIK-000.REAUDIT.1 Targeted Remediation Audit: audits/AIK-000-reaudit-1.md
