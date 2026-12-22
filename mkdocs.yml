@@ -1,0 +1,20 @@
+site_name: AI Kit
+site_description: Architecture and requirements for AI Kit.
+site_url: https://alexperezortuno.github.io/ai-kit/
+repo_url: https://github.com/alexperezortuno/ai-kit
+theme:
+  name: readthedocs
+nav:
+  - Home: index.md
+  - Project:
+      - Vision: project/vision.md
+      - Scope: project/scope.md
+      - Roadmap: project/roadmap.md
+  - Architecture:
+      - Overview: architecture/overview.md
+  - Decisions:
+      - ADR-001 Technology Stack: decisions/ADR-001-technology-stack.md
+  - Requirements:
+      - AIK-000 Project Foundation: requirements/AIK-000.md
+  - Tasks:
+      - AIK-000 Foundation Task: tasks/AIK-000.md
