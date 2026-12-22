@@ -15,6 +15,7 @@
 - Do not run destructive operations.
 - Do not modify global OpenCode configuration.
 - Never disclose secrets or commit machine-specific paths.
+- Follow [docs/project/evidence-policy.md](docs/project/evidence-policy.md) for evidence persistence and sanitization.
 
 ## Project guidance
 
