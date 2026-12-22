@@ -18,3 +18,7 @@ nav:
       - AIK-000 Project Foundation: requirements/AIK-000.md
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
+      - AIK-000.FIX.1 Foundation Audit Remediation: tasks/AIK-000.FIX.1.md
+  - Audits:
+      - AIK-000 Independent Audit: audits/AIK-000-audit.md
+      - AIK-000 Defect Register: audits/AIK-000-defect-register.md
