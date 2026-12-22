@@ -10,6 +10,7 @@
   },
   "files": [
     "dist/src",
+    "packs",
     "README.md",
     "LICENSE"
   ],
@@ -35,6 +36,7 @@
     "vitest": "3.0.5"
   },
   "dependencies": {
-    "commander": "13.1.0"
+    "commander": "13.1.0",
+    "zod": "3.25.76"
   }
 }
