@@ -1,0 +1,21 @@
+# AIK-001 Defect Register
+
+## AIK-001-DEF-001
+
+| Field                 | Record                                                                                                                                    |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Severity              | MEDIUM                                                                                                                                    |
+| Status                | CLOSED by AIK-001.FIX.1; human validation pending                                                                                         |
+| Affected criteria     | AC-11, AC-18                                                                                                                              |
+| Original behavior     | `-l go -t first --target second` was accepted, selected `second`, and returned exit `0`.                                                  |
+| Expected behavior     | Reject duplicate target, write error to stderr, leave stdout empty, return exit `2`.                                                      |
+| Root cause            | `--target` used Commander default last-value assignment in `src/cli/program.ts`; no custom occurrence validator existed.                  |
+| Correction            | Apply existing `rejectRepeated` setter to `--target`; Commander supplies one canonical property for aliases and supported value syntaxes. |
+| Modified files        | `src/cli/program.ts`; `tests/cli-options.test.ts`; `tests/cli.integration.test.ts`; remediation docs and evidence.                        |
+| Regression tests      | Compiled CLI parameterized duplicate, valid scalar, list, output, and isolation tests.                                                    |
+| Validation            | 3 test files and 53 cases passed; isolated package valid, duplicate, and repeatable-list checks passed.                                   |
+| Historical evidence   | Original audit remains `FAIL`; original `AIK-001` evidence remains unchanged.                                                             |
+| Remaining limitations | Selector policy owner clarification, remote CI, GitHub distribution, npm publication, and human acceptance remain pending or unverified.  |
+
+The independent audit reported no additional implementation defects. AIK-002
+and selector redesign remain out of scope.
