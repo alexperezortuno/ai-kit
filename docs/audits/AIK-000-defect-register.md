@@ -1,7 +1,9 @@
 # AIK-000.FIX.1 Defect Register
 
-This register records remediation of the findings in
-`docs/audits/AIK-000-audit.md`. Historical AIK-000 evidence remains unchanged.
+This register records remediation of findings in
+`docs/audits/AIK-000-audit.md` and `docs/audits/AIK-000-reaudit-1.md`.
+Historical acceptance outcomes remain unchanged; durable evidence was sanitized
+only where required by the evidence policy.
 
 ## DEF-001 — Test evidence inconsistency
 
@@ -49,3 +51,14 @@ This register records remediation of the findings in
   affected unlisted-page diagnostics.
 - **Resolution status:** FIXED
 - **Remaining limitations:** Human documentation acceptance remains pending.
+
+## NEW-001 — Evidence persistence gap
+
+- **Severity:** HIGH
+- **Original finding:** `docs/evidence/` was ignored, so fresh clones retained no structured acceptance evidence.
+- **Confirmed root cause:** A blanket `docs/evidence/` ignore rule blocked every evidence file, including approved structured JSON.
+- **Corrective action:** Replaced the blanket rule with default-deny rules. Only five approved structured filenames are eligible for tracking. Transient logs, environment captures, raw output, arbitrary JSON, and local backups remain ignored.
+- **Modified files:** `.gitignore`; `AGENTS.md`; `mkdocs.yml`; `docs/project/evidence-policy.md`; `docs/tasks/AIK-000.FIX.2.md`; this register; sanitized durable evidence files under `docs/evidence/`.
+- **Validation evidence:** `docs/evidence/AIK-000.FIX.2/defect-results.json`; `docs/evidence/AIK-000.FIX.2/commands.log`; isolated fresh-clone fixture results.
+- **Resolution status:** VERIFIED LOCALLY; actual project tracking remains pending authorized staging and commit.
+- **Remaining limitations:** Local inspection cannot prove absence of all secrets. Remote CI execution, human acceptance, and actual repository persistence after commit remain unverified.
