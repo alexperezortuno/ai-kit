@@ -3,9 +3,10 @@
 All items below are planned unless explicitly marked complete.
 
 1. **AIK-000: Project Foundation** — complete implementation scope; human acceptance pending.
-2. **AIK-001: CLI Foundation** — implementation and human validation complete;
-   GitHub-based installation and registry publication remain unverified.
-3. **AIK-002: Pack Schema and Registry** — planned.
+2. **AIK-001: CLI Foundation** — accepted; AIK-001-DEF-001 closed. GitHub-based
+   installation and registry publication remain unverified.
+3. **AIK-002: Pack Schema and Registry** — implementation complete; automated
+   validation complete; human acceptance pending.
 4. **AIK-003: Pack Dependency Resolution** — planned.
 5. **AIK-004: Safe Installation and Template Composition** — planned.
 6. **AIK-005: Manifest, Ownership and Idempotency** — planned.

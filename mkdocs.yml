@@ -14,17 +14,20 @@ nav:
   - Architecture:
       - Overview: architecture/overview.md
       - CLI: architecture/cli.md
+      - Pack System: architecture/pack-system.md
   - Decisions:
       - ADR-001 Technology Stack: decisions/ADR-001-technology-stack.md
   - Requirements:
       - AIK-000 Project Foundation: requirements/AIK-000.md
       - AIK-001 CLI Foundation: requirements/AIK-001.md
+      - AIK-002 Pack Schema and Registry: requirements/AIK-002.md
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
       - AIK-000.FIX.1 Foundation Audit Remediation: tasks/AIK-000.FIX.1.md
       - AIK-000.FIX.2 Evidence Persistence and Foundation Closure: tasks/AIK-000.FIX.2.md
       - AIK-001 CLI Foundation: tasks/AIK-001.md
       - AIK-001.FIX.1 Scalar Option Validation: tasks/AIK-001.FIX.1.md
+      - AIK-002 Pack Schema and Registry: tasks/AIK-002.md
   - Audits:
       - AIK-000 Independent Audit: audits/AIK-000-audit.md
       - AIK-000 Defect Register: audits/AIK-000-defect-register.md
