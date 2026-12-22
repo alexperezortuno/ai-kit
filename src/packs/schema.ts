@@ -41,7 +41,7 @@ const packIdSchema = z
   .string()
   .refine((value) => isPackId(value), 'must be a canonical pack ID');
 
-const portablePathSchema = z
+export const portablePathSchema = z
   .string()
   .regex(pathPattern, 'must be a portable relative path')
   .refine(
@@ -160,4 +160,8 @@ export type FileMapping = PackManifest['files'][number];
 
 export function canonicalSlug(id: PackId): string {
   return id.slice(id.indexOf('/') + 1);
+}
+
+export function isPortablePath(value: string): boolean {
+  return portablePathSchema.safeParse(value).success;
 }

@@ -4,8 +4,8 @@ AI Kit is a composable, local-first CLI for scaffolding AI-assisted software dev
 
 AIK-001 provides an installable `ai-kit` CLI for syntactic argument parsing and
 normalization. AIK-002 adds bundled pack metadata validation and discovery.
-AIK-003 adds deterministic dependency resolution. Installation remains planned
-work.
+AIK-003 adds deterministic dependency resolution. AIK-004 adds template rendering
+and safe installation planning and execution. Installation remains planned work.
 
 ## CLI
 
@@ -26,7 +26,9 @@ execution.
 AIK-001 only parses arguments. It does not inspect or modify target projects,
 resolve dependencies through CLI selectors, install files, invoke models, or
 read global configuration. AIK-003 exposes resolver behavior through internal
-TypeScript modules; the CLI response remains unchanged.
+TypeScript modules, and AIK-004 exposes the template renderer, installation
+planner, and safe executor through internal TypeScript modules; the CLI response
+remains unchanged (`installationImplemented: false`).
 Exit codes are 0 for success, 1 for internal errors, and 2 for invalid
 arguments.
 

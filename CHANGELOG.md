@@ -2,6 +2,9 @@
 
 ## 0.1.0 - 2026-12-22
 
+- Added AIK-004 deterministic template renderer, installation planner, and safe
+  filesystem executor with collision detection, exclusive creation, and
+  best-effort rollback.
 - Added AIK-003 deterministic, cycle-checked, conflict-aware pack dependency
   resolution with immutable plans and structured diagnostics.
 - Added AIK-002 strict pack manifests, bundled core metadata, filesystem

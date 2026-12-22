@@ -10,7 +10,7 @@ import {
 } from './schema.js';
 import type { PackRegistry } from './registry.js';
 
-const categoryDirectories: Readonly<Record<PackType, string>> = {
+export const categoryDirectories: Readonly<Record<PackType, string>> = {
   core: 'core',
   language: 'languages',
   framework: 'frameworks',
