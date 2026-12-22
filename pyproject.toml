@@ -1,0 +1,11 @@
+[project]
+name = "ai-kit-docs"
+version = "0.1.0"
+description = "Documentation toolchain for AI Kit."
+requires-python = ">=3.11"
+dependencies = [
+  "mkdocs==1.6.1",
+]
+
+[dependency-groups]
+dev = []
