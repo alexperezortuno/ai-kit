@@ -15,7 +15,10 @@ Future AI Kit architecture has these boundaries:
 
 ## Pack categories
 
-Packs will be categorized as Core, Languages, Frameworks, Databases, Runtimes, Providers, and Workflows. Initial technology packs are Go, TypeScript, and Angular. Angular is a framework pack depending on TypeScript; the CLI may later expose Angular through a `--lang` convenience alias.
+Packs are categorized as Core, Languages, Frameworks, Databases, Runtimes,
+Providers, Workflows, and Skills. AIK-002 defines metadata discovery and
+bundles only the core metadata pack. Technology packs and dependency
+composition remain later work.
 
 Packs will be composable, versioned, independently testable, and bundled for offline use. AIK-000 does not implement pack schemas, resolution, or content.
 
