@@ -2,6 +2,8 @@
 
 ## 0.1.0 - 2026-12-22
 
+- Added AIK-003 deterministic, cycle-checked, conflict-aware pack dependency
+  resolution with immutable plans and structured diagnostics.
 - Added AIK-002 strict pack manifests, bundled core metadata, filesystem
   discovery, and immutable in-memory registry.
 - Added AIK-001 CLI argument parsing, normalization, JSON output, and package
