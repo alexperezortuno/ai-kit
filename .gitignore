@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+site/
+.pytest_cache/
+.venv/
+.env/
+*.pyc
+.DS_Store
+.idea
+.vscode
+docs/evidence/
