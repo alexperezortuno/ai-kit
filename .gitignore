@@ -9,4 +9,14 @@ site/
 .DS_Store
 .idea
 .vscode
-docs/evidence/
+docs/evidence/*
+!docs/evidence/**/
+docs/evidence/**/*
+!docs/evidence/**/
+!docs/evidence/**/acceptance-results.json
+!docs/evidence/**/acceptance-reconciliation.json
+!docs/evidence/**/defect-results.json
+!docs/evidence/**/audit-results.json
+!docs/evidence/**/test-results.json
+docs/evidence/.local-backups/
+docs/evidence/**/.local-backups/
