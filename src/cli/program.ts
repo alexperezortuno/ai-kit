@@ -1,13 +1,14 @@
 import { Command, CommanderError } from 'commander';
 import { access } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { loadPackRegistry } from '../packs/loader.js';
-import { resolvePacks } from '../packs/resolver.js';
-import type { PackId } from '../packs/schema.js';
+import type { PackRegistry } from '../packs/registry.js';
+import type { PackType, PackId } from '../packs/schema.js';
 import {
   executeManagedInstallation,
   planManagedInstallation,
 } from '../installation/index.js';
+import { loadPackRegistry } from '../packs/loader.js';
+import { resolvePacks } from '../packs/resolver.js';
 import { CliArgumentError, CliOptions, defaultOptions } from './options.js';
 import {
   normalizeList,
@@ -133,10 +134,28 @@ export interface CliRunResult {
   options?: CliOptions;
 }
 
-function requestedPackIds(options: CliOptions): PackId[] {
-  const ids: PackId[] = ['core/base', 'runtime/opencode'];
-  if (options.languages.includes('go')) ids.push('language/go');
-  return ids;
+export async function requestedPackIds(
+  options: CliOptions,
+  registry: PackRegistry,
+): Promise<PackId[]> {
+  const ids: Set<PackId> = new Set(['core/base', 'runtime/opencode']);
+
+  const findAndAdd = (type: PackType, name: string) => {
+    const pack = registry.findByAlias(type, name);
+    if (pack) ids.add(pack.id);
+  };
+
+  // Angular shorthand: -l angular selects the Angular framework pack.
+  for (const lang of options.languages) {
+    if (lang === 'angular') findAndAdd('framework', 'angular');
+    else findAndAdd('language', lang);
+  }
+
+  for (const framework of options.frameworks) {
+    findAndAdd('framework', framework);
+  }
+
+  return [...ids].sort();
 }
 
 export function runCli(
@@ -219,7 +238,6 @@ export async function runCliInstallation(
     if (
       options.dryRun ||
       options.json ||
-      options.frameworks.length > 0 ||
       options.databases.length > 0 ||
       options.provider !== null ||
       options.workflow !== 'simple' ||
@@ -233,7 +251,10 @@ export async function runCliInstallation(
     }
 
     const registry = await loadPackRegistry();
-    const resolution = resolvePacks(registry, requestedPackIds(options));
+    const resolution = resolvePacks(
+      registry,
+      await requestedPackIds(options, registry),
+    );
     const plan = await planManagedInstallation(resolution, {
       target: options.target,
       context: {},

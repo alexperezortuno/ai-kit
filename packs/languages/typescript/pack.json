@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "language/typescript",
+  "type": "language",
+  "name": "TypeScript",
+  "version": "0.1.0",
+  "description": "TypeScript conventions for the project-local OpenCode kit.",
+  "aliases": ["typescript"],
+  "dependencies": ["core/base", "runtime/opencode"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/typescript-conventions/SKILL.md",
+      "destination": ".opencode/skills/typescript-conventions/SKILL.md"
+    }
+  ]
+}

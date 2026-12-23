@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "language/java",
+  "type": "language",
+  "name": "Java",
+  "version": "0.1.0",
+  "description": "Java conventions for the project-local OpenCode kit.",
+  "aliases": ["java"],
+  "dependencies": ["core/base", "runtime/opencode"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/java-conventions/SKILL.md",
+      "destination": ".opencode/skills/java-conventions/SKILL.md"
+    }
+  ]
+}

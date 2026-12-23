@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "language/python",
+  "type": "language",
+  "name": "Python",
+  "version": "0.1.0",
+  "description": "Python conventions for the project-local OpenCode kit.",
+  "aliases": ["python"],
+  "dependencies": ["core/base", "runtime/opencode"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/python-conventions/SKILL.md",
+      "destination": ".opencode/skills/python-conventions/SKILL.md"
+    }
+  ]
+}

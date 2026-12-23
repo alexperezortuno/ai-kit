@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "framework/fastapi",
+  "type": "framework",
+  "name": "FastAPI",
+  "version": "0.1.0",
+  "description": "FastAPI conventions for the project-local OpenCode kit.",
+  "aliases": ["fastapi"],
+  "dependencies": ["core/base", "runtime/opencode", "language/python"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/fastapi-conventions/SKILL.md",
+      "destination": ".opencode/skills/fastapi-conventions/SKILL.md"
+    }
+  ]
+}
