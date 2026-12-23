@@ -12,14 +12,16 @@ All items below are planned unless explicitly marked complete.
 6. **AIK-005: Manifest, Ownership and Idempotency** — implementation complete; owner acceptance pending.
 7. **AIK-MVP-01: First Working OpenCode Kit** — implementation delivered; human acceptance pending.
    Combines AIK-006, AIK-007, and AIK-008 for `ai-kit -l go`.
-8. **AIK-MVP-02: Language and Framework Packs** — implementation delivered; human acceptance pending.
+8. **AIK-MVP-02: Language and Framework Packs** — accepted.
    Extends MVP-01 with TypeScript, Angular, Java, Spring Boot, Python, and FastAPI packs.
    Supports `-l typescript`, `-l angular`, `-l typescript -f angular`, `-l java`, `-l java -f spring-boot`, `-l python`, `-l python -f fastapi`.
-9. **AIK-012: Development Workflows** — planned.
-10. **AIK-013: Optional LARM Provider** — planned.
-11. **AIK-014: Pack Management Commands** — planned.
-12. **AIK-015: Diagnostics and Inspection** — planned.
-13. **AIK-016: Distribution and Release** — planned.
-14. **AIK-017: LLM Benchkit Integration** — planned.
+9. **AIK-MVP-03: Local AI Workflows and LARM Integration** — implementation delivered; owner acceptance pending.
+   Adds `workflow/simple`, `workflow/audited`, `workflow/multi-agent`, and `provider/larm`.
+   Supports `--workflow <workflow>` and `--provider larm`.
+   Extends `documenter` and core docs with project knowledge sections.
+10. **AIK-014: Pack Management Commands** — planned.
+11. **AIK-015: Diagnostics and Inspection** — planned.
+12. **AIK-016: Distribution and Release** — planned.
+13. **AIK-017: LLM Benchkit Integration** — planned.
 
 Work never advances automatically to next requirement.
