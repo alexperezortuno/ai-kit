@@ -3,3 +3,7 @@ theme:
   name: readthedocs
 nav:
   - Home: index.md
+  - Architecture: architecture/index.md
+  - Features: features/index.md
+  - Decisions: decisions/index.md
+  - Troubleshooting: troubleshooting/index.md
