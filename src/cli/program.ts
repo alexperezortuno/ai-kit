@@ -155,6 +155,11 @@ export async function requestedPackIds(
     findAndAdd('framework', framework);
   }
 
+  findAndAdd('workflow', options.workflow);
+  if (options.provider) {
+    findAndAdd('provider', options.provider);
+  }
+
   return [...ids].sort();
 }
 
@@ -239,8 +244,6 @@ export async function runCliInstallation(
       options.dryRun ||
       options.json ||
       options.databases.length > 0 ||
-      options.provider !== null ||
-      options.workflow !== 'simple' ||
       options.skills.length > 0
     )
       return runCli(argv, version, io);
@@ -257,7 +260,10 @@ export async function runCliInstallation(
     );
     const plan = await planManagedInstallation(resolution, {
       target: options.target,
-      context: {},
+      context: {
+        workflow: options.workflow,
+        provider: options.provider ?? 'default',
+      },
     });
     const result = await executeManagedInstallation(plan);
     const output = {
