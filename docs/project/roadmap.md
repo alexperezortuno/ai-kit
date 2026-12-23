@@ -9,7 +9,7 @@ All items below are planned unless explicitly marked complete.
    5/5 human validation checks passed.
 4. **AIK-003: Pack Dependency Resolution** — accepted. Implementation PASS, 91/91 automated tests, 10/10 resolver tests, owner decision ACCEPTED. Independent audit result: NOT_VERIFIED.
 5. **AIK-004: Safe Installation and Template Composition** — implementation complete; human acceptance pending.
-6. **AIK-005: Manifest, Ownership and Idempotency** — planned.
+6. **AIK-005: Manifest, Ownership and Idempotency** — implementation complete; owner acceptance pending.
 7. **AIK-006: OpenCode Runtime Integration** — planned.
 8. **AIK-007: Core Agents and Skills** — planned.
 9. **AIK-008: Go Pack** — planned.

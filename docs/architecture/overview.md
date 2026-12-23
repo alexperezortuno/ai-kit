@@ -19,6 +19,7 @@ Future AI Kit architecture has these boundaries:
 - **AIK-002:** Strict pack manifests, bundled core metadata, filesystem discovery, immutable in-memory registry.
 - **AIK-003:** Deterministic, cycle-checked, conflict-aware pack dependency resolution with immutable plans and structured diagnostics.
 - **AIK-004:** Deterministic template renderer, installation planner, and safe filesystem executor with collision detection, exclusive creation, and best-effort rollback.
+- **AIK-005:** Strict versioned installation manifest, exact-byte hashing, ownership inspection, and idempotent managed coordination. Owner acceptance pending.
 
 ## Pack categories
 
@@ -37,7 +38,7 @@ Do not implement generic adapters prematurely. First prove OpenCode behavior, th
 
 ## Safety invariants
 
-Planning precedes writes. Installation remains deterministic, idempotent, auditable, and non-destructive. Manifest ownership and hashes support conflict detection and later inspection.
+Planning precedes writes. Installation remains deterministic, idempotent, auditable, and non-destructive. Managed execution accepts planner-issued plans only, rechecks recorded files before `NO_OP`, and verifies exact resolution, operation, and manifest coverage. Manifest ownership and hashes support conflict detection and later inspection.
 
 ## Template engine (AIK-004)
 

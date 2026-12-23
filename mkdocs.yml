@@ -18,6 +18,9 @@ nav:
       - Dependency Resolver: architecture/dependency-resolver.md
       - Template Engine: architecture/template-engine.md
       - Installation Engine: architecture/installation-engine.md
+      - Installation Manifest: architecture/installation-manifest.md
+      - Managed Installation: architecture/managed-installation.md
+      - Public Package API: architecture/public-package-api.md
   - Decisions:
       - ADR-001 Technology Stack: decisions/ADR-001-technology-stack.md
   - Requirements:
@@ -26,6 +29,7 @@ nav:
       - AIK-002 Pack Schema and Registry: requirements/AIK-002.md
       - AIK-003 Dependency Resolver: requirements/AIK-003.md
       - AIK-004 Template Engine and Safe Installation: requirements/AIK-004.md
+      - AIK-005 Manifest and Idempotency: requirements/AIK-005.md
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
       - AIK-000.FIX.1 Foundation Audit Remediation: tasks/AIK-000.FIX.1.md
@@ -37,6 +41,9 @@ nav:
       - AIK-004 Template Engine and Safe Installation: tasks/AIK-004.md
       - AIK-004.FIX.1 Content Fidelity and Rollback Verification: tasks/AIK-004.FIX.1.md
       - AIK-004.FIX.2 Resource Tracking and Rollback Integrity: tasks/AIK-004.FIX.2.md
+      - AIK-005 Manifest and Idempotency: tasks/AIK-005.md
+      - AIK-005.PKG.1 Installed Package Verification: tasks/AIK-005.PKG.1.md
+      - AIK-005.FIX.1 Public Package Entry Point: tasks/AIK-005.FIX.1.md
   - Audits:
       - AIK-000 Independent Audit: audits/AIK-000-audit.md
       - AIK-000 Defect Register: audits/AIK-000-defect-register.md
@@ -46,3 +53,5 @@ nav:
       - AIK-003 Independent Audit: audits/AIK-003-audit.md
       - AIK-004 Independent Audit: audits/AIK-004-audit.md
       - AIK-004 Defect Register: audits/AIK-004-defect-register.md
+      - AIK-005 Independent Audit: audits/AIK-005-audit.md
+      - AIK-005 Defect Register: audits/AIK-005-defect-register.md

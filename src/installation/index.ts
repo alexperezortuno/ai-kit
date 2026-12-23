@@ -1,5 +1,12 @@
 export { planInstallation } from './planner.js';
 export { executeInstallation } from './executor.js';
+export { planManagedInstallation } from './managed-planner.js';
+export { executeManagedInstallation } from './managed-executor.js';
+export type {
+  ManagedInstallationOptions,
+  ManagedInstallationPlan,
+  ManagedInstallationResult,
+} from './managed-types.js';
 export {
   type InstallationAction,
   type InstallationErrorDetails,

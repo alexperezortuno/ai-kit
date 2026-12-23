@@ -1,6 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Added explicit side-effect-free ESM package entry point with typed named
+  exports.
+- Preserved previously verified compiled package subpaths.
+
 ## 0.1.0 - 2026-12-22
+
+- Added AIK-005 internal manifest validation, exact-byte hashing, ownership
+  inspection, safe initial publication, and idempotent managed installation.
 
 - Added AIK-004 deterministic template renderer, installation planner, and safe
   filesystem executor with collision detection, exclusive creation, and
