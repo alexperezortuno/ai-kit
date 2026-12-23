@@ -5,7 +5,9 @@ AI Kit is a composable, local-first CLI for scaffolding AI-assisted software dev
 AIK-001 provides an installable `ai-kit` CLI for syntactic argument parsing and
 normalization. AIK-002 adds bundled pack metadata validation and discovery.
 AIK-003 adds deterministic dependency resolution. AIK-004 adds template rendering
-and safe installation planning and execution. Installation remains planned work.
+and safe installation planning and execution. AIK-005 adds internal manifest,
+ownership, hashing, and idempotent managed-installation APIs. CLI installation
+remains disabled.
 
 ## CLI
 
