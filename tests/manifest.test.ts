@@ -132,6 +132,54 @@ describe('installation manifest', () => {
       planManagedInstallation(resolution(), options),
     ).rejects.toMatchObject({ code: 'EXTERNAL_FILE_MODIFIED' });
   });
+
+  it('revalidates recorded files before returning NO_OP', async () => {
+    const { target, packs } = await fixture();
+    await mkdir(target);
+    const options = {
+      target,
+      packRoot: packs,
+      context: { project: { name: 'AI Kit' } },
+    };
+    await executeManagedInstallation(
+      await planManagedInstallation(resolution(), options),
+    );
+    const noOpPlan = await planManagedInstallation(resolution(), options);
+    await writeFile(join(target, 'README.md'), 'forged no-op', 'utf8');
+    await expect(executeManagedInstallation(noOpPlan)).rejects.toMatchObject({
+      code: 'MANAGED_FILE_MODIFIED',
+    });
+    await rm(join(target, 'README.md'));
+    await expect(executeManagedInstallation(noOpPlan)).rejects.toMatchObject({
+      code: 'MANAGED_FILE_MISSING',
+    });
+    await expect(
+      executeManagedInstallation({ ...noOpPlan }),
+    ).rejects.toMatchObject({ code: 'INVALID_MANAGED_INSTALLATION_PLAN' });
+  });
+
+  it('rejects forged plans and incomplete or mismatched candidate metadata', async () => {
+    const { target, packs } = await fixture();
+    await mkdir(target);
+    const options = {
+      target,
+      packRoot: packs,
+      context: { project: { name: 'AI Kit' } },
+    };
+    const original = await planManagedInstallation(resolution(), options);
+    const forgedResolution = structuredClone(original.resolution);
+    forgedResolution.packs[0].manifest.version = '9.9.9';
+    const forgedCandidate = structuredClone(original.candidateManifest!);
+    forgedCandidate.packs[0].version = '9.9.9';
+    forgedCandidate.files.length = 0;
+    await expect(
+      executeManagedInstallation({
+        ...original,
+        resolution: forgedResolution,
+        candidateManifest: forgedCandidate,
+      }),
+    ).rejects.toMatchObject({ code: 'INVALID_MANAGED_INSTALLATION_PLAN' });
+  });
 });
 
 afterEach(async () => {
