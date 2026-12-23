@@ -15,6 +15,7 @@ import type {
   ManagedInstallationOptions,
   ManagedInstallationPlan,
 } from './managed-types.js';
+import { registerManagedInstallationPlan } from './managed-executor.js';
 
 function candidateManifest(
   resolution: ResolutionPlan,
@@ -129,7 +130,7 @@ export async function planManagedInstallation(
     throw error;
   }
   if (!current && resolution.packs.length === 0) {
-    return Object.freeze({
+    const plan = Object.freeze({
       targetRoot: installation.targetRoot,
       resolution,
       installation,
@@ -137,6 +138,8 @@ export async function planManagedInstallation(
       candidateManifest: null,
       noOp: true,
     });
+    registerManagedInstallationPlan(plan);
+    return plan;
   }
   const candidate = candidateManifest(resolution, installation, current);
   if (current) {
@@ -157,7 +160,7 @@ export async function planManagedInstallation(
     installation.operations.every(
       (operation) => operation.action === 'SKIP_IDENTICAL',
     );
-  return Object.freeze({
+  const plan = Object.freeze({
     targetRoot: installation.targetRoot,
     resolution,
     installation,
@@ -165,4 +168,6 @@ export async function planManagedInstallation(
     candidateManifest: candidate,
     noOp,
   });
+  registerManagedInstallationPlan(plan);
+  return plan;
 }

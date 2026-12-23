@@ -5,16 +5,95 @@ import {
   publishInitialManifest,
 } from '../manifest/store.js';
 import { ManifestError } from '../manifest/manifest-errors.js';
+import { InstallationError } from './installation-errors.js';
 import {
   serializeInstallationManifest,
   validateInstallationManifest,
 } from '../manifest/schema.js';
 import { sha256File, sha256Text } from '../manifest/hashing.js';
 import { inspectDestination } from './path-safety.js';
+import { inspectManifestFiles } from '../manifest/inspector.js';
 import type {
   ManagedInstallationPlan,
   ManagedInstallationResult,
 } from './managed-types.js';
+
+const trustedPlans = new WeakSet<object>();
+
+export function registerManagedInstallationPlan(
+  plan: ManagedInstallationPlan,
+): void {
+  trustedPlans.add(plan);
+}
+
+function assertPlanCoverage(plan: ManagedInstallationPlan): void {
+  if (!trustedPlans.has(plan))
+    throw new ManifestError(
+      'INVALID_MANAGED_INSTALLATION_PLAN',
+      'Managed installation plan was not produced by the planner.',
+    );
+  if (!plan.candidateManifest) {
+    if (
+      plan.resolution.packs.length !== 0 ||
+      plan.installation.operations.length
+    )
+      throw new ManifestError(
+        'INVALID_MANAGED_INSTALLATION_PLAN',
+        'Managed plan is missing candidate metadata.',
+      );
+    return;
+  }
+  const expectedPacks = plan.resolution.packs.map((pack) => ({
+    id: pack.id,
+    version: pack.manifest.version,
+    explicit: pack.explicit,
+    requiredBy: [...pack.requiredBy],
+  }));
+  if (
+    JSON.stringify(expectedPacks) !==
+    JSON.stringify(plan.candidateManifest.packs)
+  )
+    throw new ManifestError(
+      'INVALID_MANAGED_INSTALLATION_PLAN',
+      'Managed plan candidate packs do not match resolution.',
+    );
+  const operations = new Map(
+    plan.installation.operations.map((operation) => [
+      operation.destination,
+      operation,
+    ]),
+  );
+  if (
+    operations.size !== plan.installation.operations.length ||
+    operations.size !== plan.candidateManifest.files.length ||
+    plan.candidateManifest.files.some((file) => !operations.has(file.path))
+  )
+    throw new ManifestError(
+      'INVALID_MANAGED_INSTALLATION_PLAN',
+      'Managed plan candidate files do not match installation operations.',
+    );
+  const authorized = new Map<string, string[]>();
+  for (const pack of plan.resolution.packs)
+    for (const file of pack.manifest.files) {
+      const packIds = authorized.get(file.destination) ?? [];
+      packIds.push(pack.id);
+      authorized.set(file.destination, packIds);
+    }
+  for (const operation of plan.installation.operations) {
+    const expectedPackIds = [
+      ...(authorized.get(operation.destination) ?? []),
+    ].sort();
+    if (
+      JSON.stringify(expectedPackIds) !==
+      JSON.stringify([...operation.packIds].sort())
+    )
+      throw new ManifestError(
+        'INVALID_MANAGED_INSTALLATION_PLAN',
+        `Installation operation "${operation.destination}" is not authorized by resolution.`,
+        { destination: operation.destination },
+      );
+  }
+}
 
 function validatePlan(plan: ManagedInstallationPlan): void {
   if (
@@ -49,6 +128,7 @@ function validatePlan(plan: ManagedInstallationPlan): void {
       'INVALID_MANAGED_INSTALLATION_PLAN',
       'Managed plan changes recorded metadata.',
     );
+  assertPlanCoverage(plan);
 }
 
 export async function executeManagedInstallation(
@@ -64,6 +144,34 @@ export async function executeManagedInstallation(
     );
   }
   if (plan.noOp) {
+    if (plan.currentManifest) {
+      for (const inspection of await inspectManifestFiles(
+        plan.targetRoot,
+        plan.currentManifest,
+      )) {
+        if (inspection.state === 'MISSING' || inspection.state === 'MODIFIED') {
+          const code =
+            inspection.ownership === 'managed'
+              ? inspection.state === 'MISSING'
+                ? 'MANAGED_FILE_MISSING'
+                : 'MANAGED_FILE_MODIFIED'
+              : inspection.state === 'MISSING'
+                ? 'EXTERNAL_FILE_MISSING'
+                : 'EXTERNAL_FILE_MODIFIED';
+          throw new ManifestError(
+            code,
+            `Recorded ${inspection.ownership} file "${inspection.path}" is not unchanged.`,
+            { destination: inspection.path },
+          );
+        }
+        if (inspection.state === 'UNSAFE')
+          throw new InstallationError(
+            'UNSAFE_PATH',
+            `Recorded file "${inspection.path}" is unsafe.`,
+            { destination: inspection.path },
+          );
+      }
+    }
     return Object.freeze({
       status: 'NO_OP',
       manifest: plan.currentManifest,
