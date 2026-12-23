@@ -1,0 +1,2 @@
+Ponytail content is redistributed under the MIT license.
+Original project: https://github.com/DietrichGebert/ponytail

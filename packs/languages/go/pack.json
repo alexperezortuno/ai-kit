@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "language/go",
+  "type": "language",
+  "name": "Go",
+  "version": "0.1.0",
+  "description": "Go conventions for the project-local OpenCode kit.",
+  "aliases": ["go"],
+  "dependencies": ["core/base", "runtime/opencode"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/go-conventions/SKILL.md",
+      "destination": ".opencode/skills/go-conventions/SKILL.md"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "runtime/opencode",
+  "type": "runtime",
+  "name": "OpenCode",
+  "version": "0.1.0",
+  "description": "Project-local OpenCode runtime configuration.",
+  "aliases": ["opencode"],
+  "dependencies": ["core/base"],
+  "conflicts": [],
+  "files": []
+}
