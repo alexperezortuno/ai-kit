@@ -56,6 +56,22 @@
       "destination": ".opencode/commands/test.md"
     },
     { "source": "docs/index.md", "destination": "docs/index.md" },
+    {
+      "source": "docs/architecture/index.md",
+      "destination": "docs/architecture/index.md"
+    },
+    {
+      "source": "docs/features/index.md",
+      "destination": "docs/features/index.md"
+    },
+    {
+      "source": "docs/decisions/index.md",
+      "destination": "docs/decisions/index.md"
+    },
+    {
+      "source": "docs/troubleshooting/index.md",
+      "destination": "docs/troubleshooting/index.md"
+    },
     { "source": "mkdocs.yml", "destination": "mkdocs.yml" }
   ]
 }
