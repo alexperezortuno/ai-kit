@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "provider/larm",
+  "type": "provider",
+  "name": "LARM Provider",
+  "version": "0.1.0",
+  "description": "Optional LARM OpenAI-compatible provider configuration example.",
+  "aliases": ["larm"],
+  "dependencies": [],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "docs/larm.md",
+      "destination": "docs/providers/larm.md"
+    }
+  ]
+}

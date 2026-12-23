@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow/audited",
+  "type": "workflow",
+  "name": "Audited Workflow",
+  "version": "0.1.0",
+  "description": "Audited workflow with separate implementation, review, and validation phases.",
+  "aliases": ["audited"],
+  "dependencies": ["core/base"],
+  "conflicts": ["workflow/simple", "workflow/multi-agent"],
+  "files": [
+    {
+      "source": "instructions.md",
+      "destination": ".opencode/workflows/audited.md"
+    }
+  ]
+}

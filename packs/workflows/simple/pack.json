@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow/simple",
+  "type": "workflow",
+  "name": "Simple Workflow",
+  "version": "0.1.0",
+  "description": "Simple workflow with primary agent implementation and direct testing.",
+  "aliases": ["simple"],
+  "dependencies": ["core/base"],
+  "conflicts": ["workflow/audited", "workflow/multi-agent"],
+  "files": [
+    {
+      "source": "instructions.md",
+      "destination": ".opencode/workflows/simple.md"
+    }
+  ]
+}

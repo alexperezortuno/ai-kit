@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "workflow/multi-agent",
+  "type": "workflow",
+  "name": "Multi-Agent Workflow",
+  "version": "0.1.0",
+  "description": "Multi-agent workflow with sequential execution of architect, developer, reviewer, tester, and documenter agents.",
+  "aliases": ["multi-agent"],
+  "dependencies": ["core/base"],
+  "conflicts": ["workflow/simple", "workflow/audited"],
+  "files": [
+    {
+      "source": "instructions.md",
+      "destination": ".opencode/workflows/multi-agent.md"
+    }
+  ]
+}
