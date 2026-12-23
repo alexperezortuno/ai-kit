@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -183,5 +183,19 @@ describe('AIK-001 compiled CLI', () => {
     ]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('future-language');
+  });
+
+  it('installs the bundled Go OpenCode kit', () => {
+    const target = mkdtempSync(resolve(tmpdir(), 'ai-kit-go-'));
+    const result = run(['--lang', 'go'], target);
+    expect(result.status).toBe(0);
+    expect(existsSync(resolve(target, 'opencode.json'))).toBe(true);
+    expect(existsSync(resolve(target, '.opencode/agents/developer.md'))).toBe(
+      true,
+    );
+    expect(
+      existsSync(resolve(target, '.opencode/skills/go-conventions/SKILL.md')),
+    ).toBe(true);
+    expect(existsSync(resolve(target, '.ai-kit/manifest.json'))).toBe(true);
   });
 });
