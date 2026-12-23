@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "framework/spring-boot",
+  "type": "framework",
+  "name": "Spring Boot",
+  "version": "0.1.0",
+  "description": "Spring Boot conventions for the project-local OpenCode kit.",
+  "aliases": ["spring-boot"],
+  "dependencies": ["core/base", "runtime/opencode", "language/java"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/spring-boot-conventions/SKILL.md",
+      "destination": ".opencode/skills/spring-boot-conventions/SKILL.md"
+    }
+  ]
+}

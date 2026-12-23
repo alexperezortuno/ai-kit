@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "framework/angular",
+  "type": "framework",
+  "name": "Angular",
+  "version": "0.1.0",
+  "description": "Angular conventions for the project-local OpenCode kit.",
+  "aliases": ["angular"],
+  "dependencies": ["core/base", "runtime/opencode", "language/typescript"],
+  "conflicts": [],
+  "files": [
+    {
+      "source": "skills/angular-conventions/SKILL.md",
+      "destination": ".opencode/skills/angular-conventions/SKILL.md"
+    }
+  ]
+}
