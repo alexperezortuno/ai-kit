@@ -5,9 +5,24 @@ AI Kit is a composable, local-first CLI for scaffolding AI-assisted software dev
 AIK-001 provides an installable `ai-kit` CLI for syntactic argument parsing and
 normalization. AIK-002 adds bundled pack metadata validation and discovery.
 AIK-003 adds deterministic dependency resolution. AIK-004 adds template rendering
-and safe installation planning and execution. AIK-005 adds internal manifest,
-ownership, hashing, and idempotent managed-installation APIs. CLI installation
-remains disabled.
+and safe installation planning and execution. AIK-005 adds manifest, ownership,
+hashing, and idempotent managed-installation APIs through a side-effect-free ESM
+package entry point. CLI installation remains disabled.
+
+## Programmatic API
+
+```typescript
+import {
+  InMemoryPackRegistry,
+  executeManagedInstallation,
+  planManagedInstallation,
+  resolvePacks,
+} from '@alexperezortuno/ai-kit';
+```
+
+The root package exports existing pack, resolver, renderer, installation, and
+manifest contracts. It does not initialize the CLI or load the bundled
+registry automatically. See [Public Package API](docs/architecture/public-package-api.md).
 
 ## CLI
 
