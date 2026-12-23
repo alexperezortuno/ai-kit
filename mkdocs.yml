@@ -33,8 +33,6 @@ nav:
       - AIK-MVP-01 First Working OpenCode Kit: requirements/AIK-MVP-01.md
       - AIK-MVP-02 Language and Framework Packs: requirements/AIK-MVP-02.md
       - AIK-005 Manifest and Idempotency: requirements/AIK-005.md
-  - Evidence:
-      - AIK-MVP-01: evidence/AIK-MVP-01/commands.log
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
       - AIK-000.FIX.1 Foundation Audit Remediation: tasks/AIK-000.FIX.1.md
