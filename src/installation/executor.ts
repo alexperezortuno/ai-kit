@@ -128,6 +128,13 @@ function validatePlan(plan: InstallationPlan): ValidatedPlan {
 export async function executeInstallation(
   plan: InstallationPlan,
 ): Promise<InstallationResult> {
+  return executeInstallationWithCommit(plan, async () => undefined);
+}
+
+export async function executeInstallationWithCommit(
+  plan: InstallationPlan,
+  commit: (result: InstallationResult) => Promise<void>,
+): Promise<InstallationResult> {
   const validated = validatePlan(plan);
   const target = await assertTargetRoot(validated.targetRoot);
 
@@ -549,7 +556,7 @@ export async function executeInstallation(
       }
     }
 
-    return Object.freeze({
+    const result = Object.freeze({
       created: Object.freeze(
         createdFiles
           .map((file) => file.relativePath)
@@ -562,6 +569,8 @@ export async function executeInstallation(
           .sort(comparePortablePaths),
       ),
     });
+    await commit(result);
+    return result;
   } catch (error) {
     const rollbackResult = await rollback();
     const original =
