@@ -38,7 +38,7 @@ Do not implement generic adapters prematurely. First prove OpenCode behavior, th
 
 ## Safety invariants
 
-Planning precedes writes. Installation remains deterministic, idempotent, auditable, and non-destructive. Manifest ownership and hashes support conflict detection and later inspection.
+Planning precedes writes. Installation remains deterministic, idempotent, auditable, and non-destructive. Managed execution accepts planner-issued plans only, rechecks recorded files before `NO_OP`, and verifies exact resolution, operation, and manifest coverage. Manifest ownership and hashes support conflict detection and later inspection.
 
 ## Template engine (AIK-004)
 
