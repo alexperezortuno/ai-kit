@@ -4,9 +4,58 @@
   "type": "core",
   "name": "AI Kit Core",
   "version": "0.1.0",
-  "description": "Base metadata pack for AI Kit.",
+  "description": "Core OpenCode agents, skills, commands, and project documentation.",
   "aliases": ["base"],
   "dependencies": [],
   "conflicts": [],
-  "files": []
+  "files": [
+    { "source": "AGENTS.md", "destination": "AGENTS.md" },
+    { "source": "opencode.json", "destination": "opencode.json" },
+    {
+      "source": "agents/architect.md",
+      "destination": ".opencode/agents/architect.md"
+    },
+    {
+      "source": "agents/developer.md",
+      "destination": ".opencode/agents/developer.md"
+    },
+    {
+      "source": "agents/reviewer.md",
+      "destination": ".opencode/agents/reviewer.md"
+    },
+    {
+      "source": "agents/tester.md",
+      "destination": ".opencode/agents/tester.md"
+    },
+    {
+      "source": "agents/documenter.md",
+      "destination": ".opencode/agents/documenter.md"
+    },
+    {
+      "source": "skills/ponytail/SKILL.md",
+      "destination": ".opencode/skills/ponytail/SKILL.md"
+    },
+    {
+      "source": "skills/testing/SKILL.md",
+      "destination": ".opencode/skills/testing/SKILL.md"
+    },
+    {
+      "source": "skills/documentation/SKILL.md",
+      "destination": ".opencode/skills/documentation/SKILL.md"
+    },
+    {
+      "source": "commands/feature.md",
+      "destination": ".opencode/commands/feature.md"
+    },
+    {
+      "source": "commands/review.md",
+      "destination": ".opencode/commands/review.md"
+    },
+    {
+      "source": "commands/test.md",
+      "destination": ".opencode/commands/test.md"
+    },
+    { "source": "docs/index.md", "destination": "docs/index.md" },
+    { "source": "mkdocs.yml", "destination": "mkdocs.yml" }
+  ]
 }

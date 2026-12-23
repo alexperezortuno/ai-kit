@@ -1,4 +1,13 @@
 import { Command, CommanderError } from 'commander';
+import { access } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { loadPackRegistry } from '../packs/loader.js';
+import { resolvePacks } from '../packs/resolver.js';
+import type { PackId } from '../packs/schema.js';
+import {
+  executeManagedInstallation,
+  planManagedInstallation,
+} from '../installation/index.js';
 import { CliArgumentError, CliOptions, defaultOptions } from './options.js';
 import {
   normalizeList,
@@ -124,6 +133,12 @@ export interface CliRunResult {
   options?: CliOptions;
 }
 
+function requestedPackIds(options: CliOptions): PackId[] {
+  const ids: PackId[] = ['core/base', 'runtime/opencode'];
+  if (options.languages.includes('go')) ids.push('language/go');
+  return ids;
+}
+
 export function runCli(
   argv: string[],
   version: string,
@@ -174,6 +189,82 @@ export function runCli(
     if (error instanceof CommanderError) {
       return { code: error.exitCode === 0 ? 0 : 2 };
     }
+    if (error instanceof CliArgumentError) {
+      io.stderr(`ai-kit: error: ${error.message}\n`);
+      return { code: 2 };
+    }
+    io.stderr(
+      `ai-kit: internal error: ${error instanceof Error ? error.message : String(error)}\n`,
+    );
+    return { code: 1 };
+  }
+}
+
+export async function runCliInstallation(
+  argv: string[],
+  version: string,
+  io: CliIo = { stdout: console.log, stderr: console.error },
+): Promise<CliRunResult> {
+  const program = createProgram(version);
+  program.configureOutput({
+    writeOut: io.stdout,
+    writeErr: io.stderr,
+    outputError: (message, write) => write(message),
+  });
+  program.exitOverride();
+
+  try {
+    program.parse(argv, { from: 'user' });
+    const options = parseOptions(program);
+    if (
+      options.dryRun ||
+      options.json ||
+      options.frameworks.length > 0 ||
+      options.databases.length > 0 ||
+      options.provider !== null ||
+      options.workflow !== 'simple' ||
+      options.skills.length > 0
+    )
+      return runCli(argv, version, io);
+    try {
+      await access(resolve(options.target));
+    } catch {
+      return runCli(argv, version, io);
+    }
+
+    const registry = await loadPackRegistry();
+    const resolution = resolvePacks(registry, requestedPackIds(options));
+    const plan = await planManagedInstallation(resolution, {
+      target: options.target,
+      context: {},
+    });
+    const result = await executeManagedInstallation(plan);
+    const output = {
+      status: result.status === 'NO_OP' ? 'unchanged' : 'installed',
+      installationImplemented: true,
+      ...{ ...options, json: undefined },
+      created: result.created,
+      skipped: result.skipped,
+    };
+    if (options.json) io.stdout(`${JSON.stringify(output)}\n`);
+    else {
+      io.stdout(
+        [
+          `AI Kit ${version}`,
+          '',
+          `Installed OpenCode kit for: ${options.languages.join(', ')}`,
+          `Target: ${options.target}`,
+          `Status: ${result.status}`,
+          `Created: ${result.created.length}`,
+          `Skipped: ${result.skipped.length}`,
+          '',
+        ].join('\n'),
+      );
+    }
+    return { code: 0, options };
+  } catch (error) {
+    if (error instanceof CommanderError)
+      return { code: error.exitCode === 0 ? 0 : 2 };
     if (error instanceof CliArgumentError) {
       io.stderr(`ai-kit: error: ${error.message}\n`);
       return { code: 2 };
