@@ -31,6 +31,7 @@ nav:
       - AIK-003 Dependency Resolver: requirements/AIK-003.md
       - AIK-004 Template Engine and Safe Installation: requirements/AIK-004.md
       - AIK-MVP-01 First Working OpenCode Kit: requirements/AIK-MVP-01.md
+      - AIK-MVP-02 Language and Framework Packs: requirements/AIK-MVP-02.md
       - AIK-005 Manifest and Idempotency: requirements/AIK-005.md
   - Evidence:
       - AIK-MVP-01: evidence/AIK-MVP-01/commands.log
