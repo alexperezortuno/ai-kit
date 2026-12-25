@@ -9,7 +9,11 @@ AIK-MVP-02 extends MVP-01 with TypeScript, Angular, Java, Spring Boot, Python,
 and FastAPI packs using the existing installation pipeline.
 
 AIK-MVP-03 adds selectable development workflows, an optional LARM provider
-documentation pack, and minimal project knowledge sections.
+documentation pack, and minimal project knowledge sections. AIK-MVP-03 is
+accepted by the owner.
+
+AI Kit installs project-local OpenCode configuration only. OpenCode must be
+installed separately.
 
 ## Programmatic API
 
@@ -28,30 +32,35 @@ registry automatically. See [Public Package API](docs/architecture/public-packag
 
 ## CLI
 
-Install from a packed CLI outside this repository:
+Prerequisites:
+
+- Node.js `>=22.0.0`
+- `pnpm`
+
+Install from GitHub:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm build
-pnpm pack --pack-destination /tmp/opencode-kit-pack
+pnpm add -g github:alexperezortuno/ai-kit
+```
+
+Remote installation from the GitHub repository is the intended installation
+path and uses the package `prepare` lifecycle to compile TypeScript. It has not
+been verified against the remote repository in local validation; local
+validation used an isolated `pnpm pack` archive. OpenCode must be installed
+separately.
+
+Quick start:
+
+```bash
 mkdir my-go-project
 cd my-go-project
-pnpm init
-pnpm add /tmp/opencode-kit-pack/alexperezortuno-ai-kit-0.1.0.tgz
-pnpm exec ai-kit -l go
+ai-kit -l go
 ```
 
-Or run the built CLI directly:
-
-```bash
-pnpm build
-node dist/src/cli.js -l go --dry-run
-node dist/src/cli.js -l go
-```
-
-Supported selectors are `--lang`, `--framework`, `--db`, `--runtime`,
-`--provider`, `--workflow`, and `--skills`. Use `--target`, `--dry-run`,
-`--json`, `--help`, and `--version` for execution and output controls.
+Supported technology selectors include `--lang`, `--framework`, `--db`,
+`--runtime`, `--provider`, `--workflow`, and `--skills`. Use `--target`,
+`--dry-run`, `--json`, `--help`, and `--version` for execution and output
+controls. For `--target`, the target project directory must already exist.
 
 Supported language, framework, workflow, and provider installations:
 
@@ -64,9 +73,10 @@ ai-kit -l python -f fastapi --workflow audited --provider larm
 
 `simple` is the default workflow. Workflows install instructions in
 `.opencode/workflows/<workflow>.md`. The shared `/feature`, `/review`, and
-`/test` commands reference the active workflow instructions.
+`/test` commands reference the active workflow instructions. Workflow
+coordination is instruction-based.
 
-Workflow differences:
+Available workflows:
 
 - `simple` — load relevant skills including Ponytail, implement directly, run tests, document meaningful changes, delegate only when useful.
 - `audited` — keep a concise plan, delegate to developer, independent reviewer, and tester, correct confirmed defects, avoid repeated review cycles.
@@ -140,10 +150,12 @@ decisions, usage examples, and verified fixes.
 
 ## Known Limitations
 
+- AI Kit installs project-local configuration only; it does not scaffold application source code.
 - Database and skill selectors still parse without installing. Bundled providers and workflows include `larm`, `simple`, `audited`, and `multi-agent`.
-- LARM integration installs documentation only; lease management, model discovery clients, and runtime orchestration are not implemented.
-- Interactive delegation behavior and live LARM inference require owner validation.
+- LARM integration installs documentation only; lease management, model discovery clients, and runtime orchestration are not implemented. Provider configuration remains owner-managed.
+- Interactive delegation behavior, live LARM inference, and global installation from GitHub require owner validation.
 - Framework version, database engine, and model selection remain project-owned.
+- Kit updates and removal are not implemented.
 
 ## Development
 
