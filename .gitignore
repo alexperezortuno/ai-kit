@@ -9,6 +9,7 @@ site/
 .DS_Store
 .idea
 .vscode
+.opencode
 docs/evidence/*
 docs/evidence/**/
 docs/evidence/**/*
