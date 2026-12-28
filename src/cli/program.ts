@@ -116,14 +116,18 @@ export function parseOptions(program: Command): CliOptions {
     json: raw.json ?? false,
   };
 
-  if (
-    options.languages.length === 0 &&
-    options.frameworks.length === 0 &&
-    options.databases.length === 0
-  ) {
-    throw new CliArgumentError(
-      'At least one --lang, --framework, or --db selector is required.',
-    );
+  // Kit option can bypass language/framework/database requirement
+  // since some kits like Blender don't require language selection
+  if (!options.kit) {
+    if (
+      options.languages.length === 0 &&
+      options.frameworks.length === 0 &&
+      options.databases.length === 0
+    ) {
+      throw new CliArgumentError(
+        'At least one --lang, --framework, or --db selector is required.',
+      );
+    }
   }
   return options;
 }
@@ -162,6 +166,12 @@ export async function requestedPackIds(
   findAndAdd('workflow', options.workflow);
   if (options.provider) {
     findAndAdd('provider', options.provider);
+  }
+  
+  // Handle kit option
+  if (options.kit) {
+    // The kit option should resolve to a specific pack
+    findAndAdd('kit', options.kit);
   }
 
   return [...ids].sort();
