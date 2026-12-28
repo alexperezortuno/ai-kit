@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "kit/blender",
+  "type": "kit",
+  "name": "Blender Kit",
+  "version": "0.1.0",
+  "description": "Blender 3D modeling kit for AI Kit",
+  "aliases": ["blender"],
+  "dependencies": [
+    "core/base",
+    "runtime/opencode",
+    "provider/larm"
+  ],
+  "conflicts": [],
+  "files": []
+}
