@@ -10,6 +10,7 @@ site/
 .idea
 .vscode
 .opencode
+opencode.json
 docs/evidence/*
 docs/evidence/**/
 docs/evidence/**/*

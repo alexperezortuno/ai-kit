@@ -88,6 +88,7 @@ export function parseOptions(program: Command): CliOptions {
     provider?: string;
     workflow?: string;
     skills?: string[];
+    kit?: string;
     target?: string;
     dryRun?: boolean;
     json?: boolean;
@@ -109,6 +110,7 @@ export function parseOptions(program: Command): CliOptions {
       defaultOptions.workflow,
     ),
     skills: normalizeList(raw.skills, '--skills'),
+    kit: raw.kit,
     target: normalizeTarget(raw.target),
     dryRun: raw.dryRun ?? false,
     json: raw.json ?? false,
