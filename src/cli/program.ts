@@ -64,6 +64,8 @@ export function createProgram(version: string): Command {
         rejectRepeated('--workflow', value, previous),
     )
     .option('--skills <value>', 'skill selector', collect)
+    .option('--kit <value>', 'kit selector', (value, previous: string | undefined) =>
+      rejectRepeated('--kit', value, previous))
     .option(
       '-t, --target <path>',
       'target path',

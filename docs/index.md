@@ -1,38 +1,37 @@
-# AI Kit
+# AI Kit Blender Kit
 
-AI Kit is a composable, local-first CLI for scaffolding AI-assisted software development environments.
+## Overview
 
-AI Kit installs project-local OpenCode configuration for the selected language
-or framework stack. OpenCode must be installed separately. Supported selectors
-include Go, TypeScript, Angular, Java, Spring Boot, Python, and FastAPI, along
-with workflows (`simple`, `audited`, `multi-agent`) and the optional `larm`
-provider documentation pack.
+This kit provides tools for 3D modeling workflows using Blender.
 
-## Prerequisites and Global Installation
-
-Prerequisites:
-
-- Node.js `>=22.0.0`
-- `pnpm`
-
-Install globally from GitHub:
+## Installation
 
 ```bash
-pnpm add -g github:alexperezortuno/ai-kit
+ai-kit --kit blender
 ```
 
-Remote GitHub installation relies on the package `prepare` lifecycle to compile
-TypeScript and has not been verified against the remote repository in local
-validation.
+## Agents
 
-## Quick Start
+- modeler
+- reviewer
+- validator
 
-```bash
-mkdir my-go-project
-cd my-go-project
-ai-kit -l go
-```
+## Commands
 
-See [MVP OpenCode Kit](architecture/mvp-opencode-kit.md) for supported commands,
-installation examples, available workflows, agents, skills, LARM configuration,
-and known limitations.
+- /model
+- /refine
+- /variants
+- /reconstruct
+- /inspect
+- /validate
+- /export
+
+## Skills
+
+- blender-mcp
+- blender-python
+- procedural-modeling
+- reference-analysis
+- visual-validation
+- mesh-validation
+- asset-export
