@@ -204,21 +204,21 @@ describe('AIK-001 compiled CLI', () => {
     const result = run(['--kit', 'blender'], target);
     expect(result.status).toBe(0);
     expect(existsSync(resolve(target, '.ai-kit/manifest.json'))).toBe(true);
-    
+
     // Core dependencies
     expect(existsSync(resolve(target, 'opencode.json'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/agents/developer.md'))).toBe(true);
-    
+
     // Kit agents
     expect(existsSync(resolve(target, '.opencode/agents/modeler.md'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/agents/blender-reviewer.md'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/agents/validator.md'))).toBe(true);
-    
+
     // Kit commands
     expect(existsSync(resolve(target, '.opencode/commands/model.md'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/commands/validate.md'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/commands/export.md'))).toBe(true);
-    
+
     // Kit skills
     expect(existsSync(resolve(target, '.opencode/skills/blender-mcp/SKILL.md'))).toBe(true);
     expect(existsSync(resolve(target, '.opencode/skills/blender-python/SKILL.md'))).toBe(true);

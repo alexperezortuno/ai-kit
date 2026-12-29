@@ -168,7 +168,7 @@ export async function requestedPackIds(
   if (options.provider) {
     findAndAdd('provider', options.provider);
   }
-  
+
   // Handle kit option
   if (options.kit) {
     // The kit option should resolve to a specific pack
