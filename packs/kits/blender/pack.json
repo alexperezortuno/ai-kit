@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "kit/blender",
+  "type": "kit",
+  "name": "Blender Kit",
+  "version": "0.1.0",
+  "description": "Blender 3D modeling kit for AI Kit",
+  "aliases": ["blender"],
+  "dependencies": ["core/base", "runtime/opencode", "provider/larm"],
+  "conflicts": [],
+  "files": [
+    { "source": "AGENTS.md", "destination": "AGENTS.md" },
+    { "source": "opencode.json", "destination": "opencode.json" },
+    {
+      "source": "agents/modeler.md",
+      "destination": ".opencode/agents/modeler.md"
+    },
+    {
+      "source": "agents/blender-reviewer.md",
+      "destination": ".opencode/agents/blender-reviewer.md"
+    },
+    {
+      "source": "agents/validator.md",
+      "destination": ".opencode/agents/validator.md"
+    },
+    {
+      "source": "commands/model.md",
+      "destination": ".opencode/commands/model.md"
+    },
+    {
+      "source": "commands/refine.md",
+      "destination": ".opencode/commands/refine.md"
+    },
+    {
+      "source": "commands/variants.md",
+      "destination": ".opencode/commands/variants.md"
+    },
+    {
+      "source": "commands/reconstruct.md",
+      "destination": ".opencode/commands/reconstruct.md"
+    },
+    {
+      "source": "commands/inspect.md",
+      "destination": ".opencode/commands/inspect.md"
+    },
+    {
+      "source": "commands/validate.md",
+      "destination": ".opencode/commands/validate.md"
+    },
+    {
+      "source": "commands/export.md",
+      "destination": ".opencode/commands/export.md"
+    },
+    {
+      "source": "skills/blender-mcp/SKILL.md",
+      "destination": ".opencode/skills/blender-mcp/SKILL.md"
+    },
+    {
+      "source": "skills/blender-python/SKILL.md",
+      "destination": ".opencode/skills/blender-python/SKILL.md"
+    },
+    {
+      "source": "skills/procedural-modeling/SKILL.md",
+      "destination": ".opencode/skills/procedural-modeling/SKILL.md"
+    },
+    {
+      "source": "skills/reference-analysis/SKILL.md",
+      "destination": ".opencode/skills/reference-analysis/SKILL.md"
+    },
+    {
+      "source": "skills/visual-validation/SKILL.md",
+      "destination": ".opencode/skills/visual-validation/SKILL.md"
+    },
+    {
+      "source": "skills/mesh-validation/SKILL.md",
+      "destination": ".opencode/skills/mesh-validation/SKILL.md"
+    },
+    {
+      "source": "skills/asset-export/SKILL.md",
+      "destination": ".opencode/skills/asset-export/SKILL.md"
+    }
+  ]
+}

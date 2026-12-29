@@ -6,6 +6,7 @@ export interface CliOptions {
   provider: string | null;
   workflow: string;
   skills: string[];
+  kit: string | undefined;
   target: string;
   dryRun: boolean;
   json: boolean;
@@ -19,6 +20,7 @@ export const defaultOptions: CliOptions = {
   provider: null,
   workflow: 'simple',
   skills: [],
+  kit: undefined,
   target: '.',
   dryRun: false,
   json: false,

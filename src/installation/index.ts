@@ -1,4 +1,5 @@
 export { planInstallation } from './planner.js';
+export { applyKitTemplateSelection } from './kit-template-selection.js';
 export { executeInstallation } from './executor.js';
 export { planManagedInstallation } from './managed-planner.js';
 export { executeManagedInstallation } from './managed-executor.js';

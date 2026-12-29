@@ -6,6 +6,7 @@ import type { PackType, PackId } from '../packs/schema.js';
 import {
   executeManagedInstallation,
   planManagedInstallation,
+  applyKitTemplateSelection,
 } from '../installation/index.js';
 import { loadPackRegistry } from '../packs/loader.js';
 import { resolvePacks } from '../packs/resolver.js';
@@ -65,6 +66,12 @@ export function createProgram(version: string): Command {
     )
     .option('--skills <value>', 'skill selector', collect)
     .option(
+      '--kit <value>',
+      'kit selector',
+      (value, previous: string | undefined) =>
+        rejectRepeated('--kit', value, previous),
+    )
+    .option(
       '-t, --target <path>',
       'target path',
       (value, previous: string | undefined) =>
@@ -86,6 +93,7 @@ export function parseOptions(program: Command): CliOptions {
     provider?: string;
     workflow?: string;
     skills?: string[];
+    kit?: string;
     target?: string;
     dryRun?: boolean;
     json?: boolean;
@@ -107,19 +115,24 @@ export function parseOptions(program: Command): CliOptions {
       defaultOptions.workflow,
     ),
     skills: normalizeList(raw.skills, '--skills'),
+    kit: raw.kit,
     target: normalizeTarget(raw.target),
     dryRun: raw.dryRun ?? false,
     json: raw.json ?? false,
   };
 
-  if (
-    options.languages.length === 0 &&
-    options.frameworks.length === 0 &&
-    options.databases.length === 0
-  ) {
-    throw new CliArgumentError(
-      'At least one --lang, --framework, or --db selector is required.',
-    );
+  // Kit option can bypass language/framework/database requirement
+  // since some kits like Blender don't require language selection
+  if (!options.kit) {
+    if (
+      options.languages.length === 0 &&
+      options.frameworks.length === 0 &&
+      options.databases.length === 0
+    ) {
+      throw new CliArgumentError(
+        'At least one --lang, --framework, or --db selector is required.',
+      );
+    }
   }
   return options;
 }
@@ -158,6 +171,12 @@ export async function requestedPackIds(
   findAndAdd('workflow', options.workflow);
   if (options.provider) {
     findAndAdd('provider', options.provider);
+  }
+
+  // Handle kit option
+  if (options.kit) {
+    // The kit option should resolve to a specific pack
+    findAndAdd('kit', options.kit);
   }
 
   return [...ids].sort();
@@ -258,7 +277,8 @@ export async function runCliInstallation(
       registry,
       await requestedPackIds(options, registry),
     );
-    const plan = await planManagedInstallation(resolution, {
+    const effectiveResolution = applyKitTemplateSelection(resolution);
+    const plan = await planManagedInstallation(effectiveResolution, {
       target: options.target,
       context: {
         workflow: options.workflow,

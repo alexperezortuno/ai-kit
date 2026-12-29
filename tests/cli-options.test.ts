@@ -113,4 +113,36 @@ describe('AIK-001 option normalization', () => {
     expect(first.code).toBe(0);
     expect(second.code).toBe(0);
   });
+
+  it('parses kit option correctly', () => {
+    expect(parse(['--lang', 'go', '--kit', 'blender'])).toEqual({
+      languages: ['go'],
+      frameworks: [],
+      databases: [],
+      runtime: 'opencode',
+      provider: null,
+      workflow: 'simple',
+      skills: [],
+      kit: 'blender',
+      target: '.',
+      dryRun: false,
+      json: false,
+    });
+  });
+
+  it('allows kit without language selection', () => {
+    expect(parse(['--kit', 'blender'])).toEqual({
+      languages: [],
+      frameworks: [],
+      databases: [],
+      runtime: 'opencode',
+      provider: null,
+      workflow: 'simple',
+      skills: [],
+      kit: 'blender',
+      target: '.',
+      dryRun: false,
+      json: false,
+    });
+  });
 });

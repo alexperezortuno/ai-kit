@@ -9,6 +9,7 @@ export const packTypes = [
   'provider',
   'workflow',
   'skill',
+  'kit',
 ] as const;
 
 export const packTypeSchema = z.enum(packTypes);

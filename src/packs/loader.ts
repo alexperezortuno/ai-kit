@@ -19,6 +19,7 @@ export const categoryDirectories: Readonly<Record<PackType, string>> = {
   provider: 'providers',
   workflow: 'workflows',
   skill: 'skills',
+  kit: 'kits',
 };
 
 async function assertNotSymlink(path: string, label: string): Promise<void> {

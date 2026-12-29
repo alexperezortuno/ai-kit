@@ -32,6 +32,8 @@ nav:
       - AIK-004 Template Engine and Safe Installation: requirements/AIK-004.md
       - AIK-MVP-01 First Working OpenCode Kit: requirements/AIK-MVP-01.md
       - AIK-MVP-02 Language and Framework Packs: requirements/AIK-MVP-02.md
+      - AIK-MVP-03 Local AI Workflows and LARM Integration: requirements/AIK-MVP-03.md
+      - AIK-MVP-04 Distribution v0.1.0: requirements/AIK-MVP-04.md
       - AIK-005 Manifest and Idempotency: requirements/AIK-005.md
   - Tasks:
       - AIK-000 Foundation Task: tasks/AIK-000.md
@@ -47,6 +49,8 @@ nav:
       - AIK-005 Manifest and Idempotency: tasks/AIK-005.md
       - AIK-005.PKG.1 Installed Package Verification: tasks/AIK-005.PKG.1.md
       - AIK-005.FIX.1 Public Package Entry Point: tasks/AIK-005.FIX.1.md
+      - AIK-005.FIX.2 Evidence Persistence: tasks/AIK-005.FIX.2.md
+      - AIK-MVP-04 Distribution v0.1.0: tasks/AIK-MVP-04.md
   - Audits:
       - AIK-000 Independent Audit: audits/AIK-000-audit.md
       - AIK-000 Defect Register: audits/AIK-000-defect-register.md

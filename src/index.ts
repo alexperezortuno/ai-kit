@@ -42,6 +42,7 @@ export {
 
 export {
   planInstallation,
+  applyKitTemplateSelection,
   executeInstallation,
   planManagedInstallation,
   executeManagedInstallation,

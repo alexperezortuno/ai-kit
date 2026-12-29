@@ -15,7 +15,7 @@ All items below are planned unless explicitly marked complete.
 8. **AIK-MVP-02: Language and Framework Packs** — accepted.
    Extends MVP-01 with TypeScript, Angular, Java, Spring Boot, Python, and FastAPI packs.
    Supports `-l typescript`, `-l angular`, `-l typescript -f angular`, `-l java`, `-l java -f spring-boot`, `-l python`, `-l python -f fastapi`.
-9. **AIK-MVP-03: Local AI Workflows and LARM Integration** — implementation delivered; owner acceptance pending.
+9. **AIK-MVP-03: Local AI Workflows and LARM Integration** — accepted.
    Adds `workflow/simple`, `workflow/audited`, `workflow/multi-agent`, and `provider/larm`.
    Supports `--workflow <workflow>` and `--provider larm`.
    Extends `documenter` and core docs with project knowledge sections.
