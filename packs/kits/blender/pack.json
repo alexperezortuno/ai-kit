@@ -6,11 +6,7 @@
   "version": "0.1.0",
   "description": "Blender 3D modeling kit for AI Kit",
   "aliases": ["blender"],
-  "dependencies": [
-    "core/base",
-    "runtime/opencode",
-    "provider/larm"
-  ],
+  "dependencies": ["core/base", "runtime/opencode", "provider/larm"],
   "conflicts": [],
   "files": [
     { "source": "AGENTS.md", "destination": "AGENTS.md" },

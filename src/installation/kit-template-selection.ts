@@ -5,19 +5,29 @@ import { InstallationError } from './installation-errors.js';
 const BLENDER_KIT_ID: PackId = 'kit/blender';
 const CORE_PACK_ID: PackId = 'core/base';
 
-const BLENDER_REPLACEMENT_DESTINATIONS = ['AGENTS.md', 'opencode.json'] as const;
+const BLENDER_REPLACEMENT_DESTINATIONS = [
+  'AGENTS.md',
+  'opencode.json',
+] as const;
 
-function findPack(resolution: ResolutionPlan, packId: PackId): ResolvedPack | undefined {
+function findPack(
+  resolution: ResolutionPlan,
+  packId: PackId,
+): ResolvedPack | undefined {
   return resolution.packs.find((pack) => pack.id === packId);
 }
 
 function hasAllReplacements(manifest: PackManifest): boolean {
   const destinations = new Set(manifest.files.map((file) => file.destination));
-  return BLENDER_REPLACEMENT_DESTINATIONS.every((dest) => destinations.has(dest));
+  return BLENDER_REPLACEMENT_DESTINATIONS.every((dest) =>
+    destinations.has(dest),
+  );
 }
 
 function excludeCoreMappings(manifest: PackManifest): PackManifest {
-  const destinationsToExclude = new Set<string>(BLENDER_REPLACEMENT_DESTINATIONS);
+  const destinationsToExclude = new Set<string>(
+    BLENDER_REPLACEMENT_DESTINATIONS,
+  );
   const filteredFiles = manifest.files.filter(
     (file) => !destinationsToExclude.has(file.destination),
   );

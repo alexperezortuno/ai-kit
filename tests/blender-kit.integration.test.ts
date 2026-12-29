@@ -62,12 +62,7 @@ describe('AIK-3D-002.FIX.2 Blender Kit Installation', () => {
   });
 
   it('blender plus larm preserves larm and blender replacements', () => {
-    const { result, cwd } = run([
-      '--kit',
-      'blender',
-      '--provider',
-      'larm',
-    ]);
+    const { result, cwd } = run(['--kit', 'blender', '--provider', 'larm']);
     expect(result.status).toBe(0);
 
     const config = JSON.parse(
@@ -75,14 +70,9 @@ describe('AIK-3D-002.FIX.2 Blender Kit Installation', () => {
     );
     expect(config.mcp.blender.type).toBe('local');
 
-    expect(
-      existsSync(resolve(cwd, 'docs/providers/larm.md')),
-    ).toBe(true);
+    expect(existsSync(resolve(cwd, 'docs/providers/larm.md'))).toBe(true);
 
-    const agentsContent = readFileSync(
-      resolve(cwd, 'AGENTS.md'),
-      'utf8',
-    );
+    const agentsContent = readFileSync(resolve(cwd, 'AGENTS.md'), 'utf8');
     expect(agentsContent).toContain('# Blender Project Instructions');
   });
 
@@ -92,13 +82,8 @@ describe('AIK-3D-002.FIX.2 Blender Kit Installation', () => {
       const { result, cwd } = run(['--kit', kit]);
       expect(result.status).toBe(0);
 
-      const agentsContent = readFileSync(
-        resolve(cwd, 'AGENTS.md'),
-        'utf8',
-      );
-      expect(agentsContent).not.toContain(
-        '# Blender Project Instructions',
-      );
+      const agentsContent = readFileSync(resolve(cwd, 'AGENTS.md'), 'utf8');
+      expect(agentsContent).not.toContain('# Blender Project Instructions');
 
       const config = JSON.parse(
         readFileSync(resolve(cwd, 'opencode.json'), 'utf8'),
@@ -125,13 +110,8 @@ describe('AIK-3D-002.FIX.2 Blender Kit Installation', () => {
 
     const actual = run(['--kit', 'blender'], cwd);
     expect(actual.result.status).toBe(0);
-    const agentsContent = readFileSync(
-      resolve(cwd, 'AGENTS.md'),
-      'utf8',
-    );
-    expect(agentsContent).toContain(
-      '# Blender Project Instructions',
-    );
+    const agentsContent = readFileSync(resolve(cwd, 'AGENTS.md'), 'utf8');
+    expect(agentsContent).toContain('# Blender Project Instructions');
   });
 
   it('reinstallation is a NO_OP', () => {

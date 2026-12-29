@@ -11,6 +11,7 @@ site/
 .vscode
 .opencode
 opencode.json
+!packs/kits/blender/opencode.json
 docs/evidence/*
 docs/evidence/**/
 docs/evidence/**/*
