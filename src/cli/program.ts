@@ -6,6 +6,7 @@ import type { PackType, PackId } from '../packs/schema.js';
 import {
   executeManagedInstallation,
   planManagedInstallation,
+  applyKitTemplateSelection,
 } from '../installation/index.js';
 import { loadPackRegistry } from '../packs/loader.js';
 import { resolvePacks } from '../packs/resolver.js';
@@ -272,7 +273,8 @@ export async function runCliInstallation(
       registry,
       await requestedPackIds(options, registry),
     );
-    const plan = await planManagedInstallation(resolution, {
+    const effectiveResolution = applyKitTemplateSelection(resolution);
+    const plan = await planManagedInstallation(effectiveResolution, {
       target: options.target,
       context: {
         workflow: options.workflow,
