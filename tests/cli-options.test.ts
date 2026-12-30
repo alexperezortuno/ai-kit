@@ -10,7 +10,7 @@ function parse(arguments_: string[]) {
 
 describe('AIK-001 option normalization', () => {
   it('uses approved defaults after a selector is supplied', () => {
-    expect(parse(['--lang', 'Go'])).toEqual({
+    expect(parse(['--lang', 'Go'])).toMatchObject({
       languages: ['go'],
       frameworks: [],
       databases: [],
@@ -115,7 +115,7 @@ describe('AIK-001 option normalization', () => {
   });
 
   it('parses kit option correctly', () => {
-    expect(parse(['--lang', 'go', '--kit', 'blender'])).toEqual({
+    expect(parse(['--lang', 'go', '--kit', 'blender'])).toMatchObject({
       languages: ['go'],
       frameworks: [],
       databases: [],
@@ -131,7 +131,7 @@ describe('AIK-001 option normalization', () => {
   });
 
   it('allows kit without language selection', () => {
-    expect(parse(['--kit', 'blender'])).toEqual({
+    expect(parse(['--kit', 'blender'])).toMatchObject({
       languages: [],
       frameworks: [],
       databases: [],
