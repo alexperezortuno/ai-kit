@@ -70,6 +70,8 @@ describe('AIK-001 compiled CLI', () => {
       skills: ['ponytail'],
       target: 'folder with spaces',
       dryRun: true,
+      apm: false,
+      mcp: [],
     });
   });
 
