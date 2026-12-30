@@ -16,6 +16,34 @@ import {
   normalizeScalar,
   normalizeTarget,
 } from './normalize.js';
+import {
+  findMcpServer,
+  getMcpServerNames,
+  type McpServerDefinition,
+} from '../mcp/catalog.js';
+import { sha256Text } from '../manifest/hashing.js';
+import {
+  loadInstallationManifest,
+  publishInitialManifest,
+} from '../manifest/store.js';
+import { validateInstallationManifest } from '../manifest/schema.js';
+import { readFile } from 'node:fs/promises';
+
+function yamlQuote(value: string): string {
+  // Emit a plain scalar only when it is unambiguous in YAML; otherwise quote.
+  if (
+    /^[A-Za-z][A-Za-z0-9._/-]*$/.test(value) &&
+    !/^(true|false|null|yes|no|on|off|y|n|~)$/i.test(value)
+  ) {
+    return value;
+  }
+  return `"${value
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\t/g, '\\t')}"`;
+}
 
 function collect(value: string, previous: string[] = []): string[] {
   return [...previous, value];
@@ -78,7 +106,9 @@ export function createProgram(version: string): Command {
         rejectRepeated('--target', value, previous),
     )
     .option('--dry-run', 'report parsed arguments without changing files')
-    .option('--json', 'write one JSON result document');
+    .option('--json', 'write one JSON result document')
+    .option('--apm', 'generate project-local apm.yml')
+    .option('--mcp <value>', 'mcp server selector', collect);
 
   program.allowUnknownOption(false).allowExcessArguments(false);
   return program;
@@ -97,7 +127,19 @@ export function parseOptions(program: Command): CliOptions {
     target?: string;
     dryRun?: boolean;
     json?: boolean;
+    apm?: boolean;
+    mcp?: string[];
   }>();
+
+  const mcpNames = normalizeList(raw.mcp, '--mcp');
+  const validMcpNames = getMcpServerNames();
+  for (const name of mcpNames) {
+    if (!validMcpNames.includes(name)) {
+      throw new CliArgumentError(
+        `Invalid MCP server name "${name}". Available servers: ${validMcpNames.join(', ')}`,
+      );
+    }
+  }
 
   const options: CliOptions = {
     ...defaultOptions,
@@ -119,6 +161,8 @@ export function parseOptions(program: Command): CliOptions {
     target: normalizeTarget(raw.target),
     dryRun: raw.dryRun ?? false,
     json: raw.json ?? false,
+    apm: raw.apm ?? false,
+    mcp: mcpNames,
   };
 
   // Kit option can bypass language/framework/database requirement
@@ -259,6 +303,14 @@ export async function runCliInstallation(
   try {
     program.parse(argv, { from: 'user' });
     const options = parseOptions(program);
+
+    // --mcp requires --apm
+    if (options.mcp.length > 0 && !options.apm) {
+      throw new CliArgumentError(
+        'MCP selection requires --apm flag. Use --apm --mcp to enable MCP servers.',
+      );
+    }
+
     if (
       options.dryRun ||
       options.json ||
@@ -270,6 +322,17 @@ export async function runCliInstallation(
       await access(resolve(options.target));
     } catch {
       return runCli(argv, version, io);
+    }
+
+    // Detect missing APM before any installation writes
+    if (options.mcp.length > 0) {
+      const { spawnSync } = await import('node:child_process');
+      const apmCheck = spawnSync('apm', ['--version'], { stdio: 'ignore' });
+      if (apmCheck.error || (apmCheck.status !== null && apmCheck.status !== 0)) {
+        throw new CliArgumentError(
+          'APM is required for MCP installation but not found in PATH.',
+        );
+      }
     }
 
     const registry = await loadPackRegistry();
@@ -286,6 +349,27 @@ export async function runCliInstallation(
       },
     });
     const result = await executeManagedInstallation(plan);
+
+    // Generate apm.yml if --apm is specified
+    if (options.apm) {
+      await generateApmYml(options.target, options.mcp, options);
+    }
+
+    // Native APM dependency installation for MCP servers
+    if (options.mcp.length > 0) {
+      const { spawnSync } = await import('node:child_process');
+
+      const apmResult = spawnSync('apm', ['install', '--only', 'mcp'], {
+        cwd: resolve(options.target),
+        encoding: 'utf8',
+      });
+      if (apmResult.status !== 0) {
+        throw new CliArgumentError(
+          `Native APM installation failed: ${apmResult.stderr}`,
+        );
+      }
+    }
+
     const output = {
       status: result.status === 'NO_OP' ? 'unchanged' : 'installed',
       installationImplemented: true,
@@ -321,4 +405,137 @@ export async function runCliInstallation(
     );
     return { code: 1 };
   }
+}
+
+async function generateApmYml(
+  target: string,
+  mcpServers: string[],
+  options: CliOptions,
+): Promise<void> {
+  // Validate --mcp requires --apm
+  if (mcpServers.length > 0 && !options.apm) {
+    throw new CliArgumentError(
+      'MCP selection requires --apm flag. Use --mcp only with --apm.',
+    );
+  }
+
+  // Validate Angular MCP requires Angular framework
+  const angularMcp = mcpServers.find((name) => name === 'angular');
+  if (angularMcp) {
+    const frameworkAngular = options.frameworks.includes('angular');
+    const shorthandAngular = options.languages.includes('angular');
+    if (!frameworkAngular && !shorthandAngular) {
+      throw new CliArgumentError(
+        'Angular MCP requires Angular framework selection (--framework angular or -l angular).',
+      );
+    }
+  }
+
+  // Read existing apm.yml to preserve user-managed APM dependencies
+  let existingApmSection = '  apm: []';
+  const apmYmlPath = resolve(target, 'apm.yml');
+  try {
+    const existingContent = await readFile(apmYmlPath, 'utf8');
+    const lines = existingContent.split('\n');
+    const apmIndex = lines.findIndex((line) => /^\s{2}apm:/.test(line));
+    if (apmIndex !== -1) {
+      const collected = [lines[apmIndex]];
+      for (let i = apmIndex + 1; i < lines.length; i++) {
+        const line = lines[i];
+        if (line.trim() === '' || /^\s{3,}/.test(line)) {
+          collected.push(line);
+        } else {
+          break;
+        }
+      }
+      const trimmedTrailing = [...collected];
+      while (trimmedTrailing.length && trimmedTrailing[trimmedTrailing.length - 1].trim() === '') {
+        trimmedTrailing.pop();
+      }
+      const section = trimmedTrailing.join('\n');
+      if (section.trim() !== 'apm: []') {
+        existingApmSection = section;
+      }
+    }
+  } catch {
+    // File doesn't exist yet, will create new
+  }
+
+  // Build APM project structure with server-specific configurations
+  const getMcpArgs = (name: string, server: McpServerDefinition): string[] => {
+    if (name === 'memory') {
+      return [
+        '-y',
+        '@modelcontextprotocol/server-memory',
+      ];
+    }
+    if (name === 'filesystem') {
+      return [
+        '-y',
+        '@modelcontextprotocol/server-filesystem',
+        target,
+      ];
+    }
+    if (name === 'angular') {
+      return ['-y', '@angular/cli', 'mcp'];
+    }
+    return server.args;
+  };
+
+  const getMcpEnv = (name: string): Record<string, string> | undefined => {
+    if (name === 'memory') {
+      const memoryPath = `${target}/.ai-kit/memory.json`;
+      return { MEMORY_FILE_PATH: memoryPath };
+    }
+    return undefined;
+  };
+
+  const mcpEntries = mcpServers
+    .map((name) => {
+      const server = findMcpServer(name);
+      if (!server) {
+        throw new CliArgumentError(`Invalid MCP server name "${name}".`);
+      }
+
+      const args = getMcpArgs(name, server);
+
+      let entry = `    - name: ${yamlQuote(name)}\n`;
+      entry += `      registry: false\n`;
+      entry += `      transport: stdio\n`;
+      entry += `      command: ${yamlQuote(server.command)}\n`;
+      entry += `      args:\n`;
+      for (const arg of args) {
+        entry += `        - ${yamlQuote(arg)}\n`;
+      }
+      const env = getMcpEnv(name);
+      if (env) {
+        entry += `      env:\n`;
+        for (const [key, value] of Object.entries(env)) {
+          entry += `        ${yamlQuote(key)}: ${yamlQuote(value)}\n`;
+        }
+      }
+      return entry;
+    })
+    .join('');
+
+  const apmYmlContent = `name: ai-kit-project
+version: 0.1.0
+description: AI Kit project with APM configuration
+author: alexperezortuno
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf
+targets:
+  - opencode
+dependencies:
+${existingApmSection}
+  mcp:
+${mcpEntries}includes: auto
+scripts: {}
+`;
+
+  // Write the apm.yml file
+  const fs = await import('node:fs/promises');
+  await fs.writeFile(apmYmlPath, apmYmlContent);
 }
