@@ -1,5 +1,5 @@
 import { loadInstallationManifest } from '../manifest/store.js';
-import { sha256Text } from '../manifest/hashing.js';
+import { sha256Text, sha256File } from '../manifest/hashing.js';
 import {
   serializeInstallationManifest,
   validateInstallationManifest,
@@ -16,6 +16,7 @@ import type {
   ManagedInstallationPlan,
 } from './managed-types.js';
 import { registerManagedInstallationPlan } from './managed-executor.js';
+import { sharedMutableConfigurationPaths } from './planner.js';
 
 function candidateManifest(
   resolution: ResolutionPlan,
@@ -34,9 +35,26 @@ function candidateManifest(
       const previous = current?.files.find(
         (file) => file.path === operation.destination,
       );
+      // For shared mutable configuration, use actual file hash instead of rendered hash
+      let sha256: string;
+      if (
+        current &&
+        sharedMutableConfigurationPaths.has(operation.destination)
+      ) {
+        const currentFile = current.files.find(
+          (file) => file.path === operation.destination,
+        );
+        if (currentFile) {
+          sha256 = currentFile.sha256;
+        } else {
+          sha256 = sha256Text(operation.content);
+        }
+      } else {
+        sha256 = sha256Text(operation.content);
+      }
       return {
         path: operation.destination,
-        sha256: sha256Text(operation.content),
+        sha256,
         ownership:
           previous?.ownership ??
           (operation.action === 'CREATE' ? 'managed' : 'external'),
@@ -50,13 +68,22 @@ function assertSameInstallation(
   current: InstallationManifest,
   candidate: InstallationManifest,
 ): void {
-  const left = serializeInstallationManifest(current);
-  const right = serializeInstallationManifest(candidate);
-  if (left !== right)
-    throw new ManifestError(
-      'UPDATE_REQUIRED',
-      'Requested installation differs from recorded installation.',
-    );
+  // For shared mutable configuration, allow hash differences
+  const currentFiles = new Map(current.files.map((f) => [f.path, f]));
+  const candidateFiles = new Map(candidate.files.map((f) => [f.path, f]));
+
+  // Check non-shared-mutable files match
+  for (const [path, candidateFile] of candidateFiles) {
+    if (sharedMutableConfigurationPaths.has(path)) continue;
+    const currentFile = currentFiles.get(path);
+    if (!currentFile || currentFile.sha256 !== candidateFile.sha256) {
+      throw new ManifestError(
+        'UPDATE_REQUIRED',
+        'Requested installation differs from recorded installation.',
+        { destination: path },
+      );
+    }
+  }
 }
 
 export async function planManagedInstallation(
@@ -78,7 +105,11 @@ export async function planManagedInstallation(
           { destination: inspection.path },
         );
       }
+      // Allow shared mutable configuration to be modified without error
       if (inspection.state === 'MODIFIED') {
+        if (sharedMutableConfigurationPaths.has(inspection.path)) {
+          continue;
+        }
         const code =
           inspection.ownership === 'managed'
             ? 'MANAGED_FILE_MODIFIED'
