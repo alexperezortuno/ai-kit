@@ -18,6 +18,9 @@ import type {
   InstallationPlan,
 } from './types.js';
 
+// Shared mutable configuration paths - these can be legitimately modified by external tools (e.g., APM, user)
+export const sharedMutableConfigurationPaths = new Set<string>(['opencode.json']);
+
 export async function planInstallation(
   resolution: ResolutionPlan,
   options: InstallationOptions,
@@ -153,17 +156,26 @@ export async function planInstallation(
     const inspection = await inspectDestination(target, destination);
 
     let action: 'CREATE' | 'SKIP_IDENTICAL' = 'CREATE';
+    let finalContent = entry.content;
+
     if (inspection.destinationState === 'regular-file') {
       const existingBytes = await readFile(inspection.absolutePath);
       const renderedBytes = Buffer.from(entry.content, 'utf8');
       if (existingBytes.equals(renderedBytes)) {
         action = 'SKIP_IDENTICAL';
       } else {
-        throw new InstallationError(
-          'DESTINATION_EXISTS',
-          `Destination "${destination}" already exists with different content.`,
-          { destination, packIds },
-        );
+        // Shared mutable configuration: tolerate external modifications, skip without overwriting
+        if (sharedMutableConfigurationPaths.has(destination)) {
+          // Use existing content to skip without changing the file
+          finalContent = existingBytes.toString('utf8');
+          action = 'SKIP_IDENTICAL';
+        } else {
+          throw new InstallationError(
+            'DESTINATION_EXISTS',
+            `Destination "${destination}" already exists with different content.`,
+            { destination, packIds },
+          );
+        }
       }
     } else if (inspection.destinationState !== 'missing') {
       throw new InstallationError(
@@ -176,7 +188,7 @@ export async function planInstallation(
     operations.push(
       Object.freeze({
         destination,
-        content: entry.content,
+        content: finalContent,
         packIds: Object.freeze(packIds),
         action,
       }),
