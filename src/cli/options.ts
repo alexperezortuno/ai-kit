@@ -10,6 +10,8 @@ export interface CliOptions {
   target: string;
   dryRun: boolean;
   json: boolean;
+  apm: boolean;
+  mcp: string[];
 }
 
 export const defaultOptions: CliOptions = {
@@ -24,6 +26,8 @@ export const defaultOptions: CliOptions = {
   target: '.',
   dryRun: false,
   json: false,
+  apm: false,
+  mcp: [],
 };
 
 export class CliArgumentError extends Error {
