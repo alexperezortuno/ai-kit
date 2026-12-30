@@ -17,6 +17,7 @@ import type {
   ManagedInstallationPlan,
   ManagedInstallationResult,
 } from './managed-types.js';
+import { sharedMutableConfigurationPaths } from './planner.js';
 
 const trustedPlans = new WeakSet<object>();
 
@@ -149,6 +150,10 @@ export async function executeManagedInstallation(
         plan.targetRoot,
         plan.currentManifest,
       )) {
+        // Allow shared mutable configuration to be modified without error
+        if (sharedMutableConfigurationPaths.has(inspection.path)) {
+          continue;
+        }
         if (inspection.state === 'MISSING' || inspection.state === 'MODIFIED') {
           const code =
             inspection.ownership === 'managed'
@@ -206,9 +211,26 @@ export async function executeManagedInstallation(
         const expectedOwnership =
           previous?.ownership ??
           (operation.action === 'CREATE' ? 'managed' : 'external');
+        // For shared mutable configuration, verify against actual file hash instead of operation content
+        let expectedSha256: string;
+        if (sharedMutableConfigurationPaths.has(file.path)) {
+          const destination = await inspectDestination(
+            await assertTargetRoot(plan.targetRoot),
+            file.path,
+          );
+          if (destination.destinationState !== 'regular-file')
+            throw new ManifestError(
+              'MANAGED_FILE_MISSING',
+              `Installed file "${file.path}" is not a regular file.`,
+              { destination: file.path },
+            );
+          expectedSha256 = await sha256File(destination.absolutePath);
+        } else {
+          expectedSha256 = sha256Text(operation.content);
+        }
         if (
           file.ownership !== expectedOwnership ||
-          file.sha256 !== sha256Text(operation.content) ||
+          file.sha256 !== expectedSha256 ||
           JSON.stringify([...file.packIds].sort()) !==
             JSON.stringify([...operation.packIds].sort())
         )
